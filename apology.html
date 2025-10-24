@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Leo</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom right, #ffe6f2, #e6f2ff);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            text-align: center;
+            border: 1px solid #f8d7e6;
+        }
+        h1 {
+            color: #b76e79;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .apology-text {
+            text-align: left;
+            background-color: #fafafa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #b76e79;
+            white-space: pre-line;
+            margin: 30px 0;
+        }
+        .hear-button {
+            background-color: #b76e79;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .hear-button:hover {
+            background-color: #a55c67;
+            transform: scale(1.05);
+        }
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>I'm truly sorry, Leo.</h1>
+
+        <!-- Audio Player (Auto-plays, but is muted until user interacts) -->
+        <audio id="bgMusic" loop>
+            <source src="Homemadesoul-I Vow (Official Music Video).mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <div class="apology-text">
+Dearest Leo,
+
+I hope this apology finds you well. I'm really sorry for being so selfish earlier, only thinking about what I wanted and not what you wanted.
+
+I'm deeply sorry I made you cry. I wanted to hug you so much, but you said no and I respected that. What I didn't respect was you. You wanted space to explore, and I was pushy with comments like "I'd still do it," "Just let me love you," and "You don't have to like me back." That was really messed up.
+
+I know I may never be forgiven for making you cry, and I understand you really want space. I will respect your wishes completely. I told you I'd give you all the time in the world, and now I'll give you all the space in the universe.
+
+Whether you reject me or accept me doesn't change that I was selfish and made you cry. For that, I am truly sorry.
+
+You are my world. Thank you for everything.
+        </div>
+
+        <p>This is all I wanted to say. There's no pressure to respond.</p>
+
+        <button class="hear-button" onclick="playMusic()">Okay, I've read it.</button>
+
+        <p class="signature">— Yours, sincerely</p>
+    </div>
+
+    <script>
+        let hasPlayed = false;
+        function playMusic() {
+            if (!hasPlayed) {
+                const audio = document.getElementById('bgMusic');
+                audio.play().then(() => {
+                    console.log("Music is playing");
+                }).catch(error => {
+                    console.log("Playback failed. User interaction might be required first.");
+                    // If auto-play is blocked, this gives the user control.
+                    alert("If you'd like to listen to music with this, please click the audio play button that may appear on the page.");
+                });
+                hasPlayed = true;
+                // Change the button text after first click
+                event.target.textContent = "Thank you for reading.";
+            }
+        }
+        // Try to play music automatically on page load (may be blocked by browser)
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.5; // Set volume to 50%
+            // We won't auto-play aggressively. Let's wait for the button.
+        });
+    </script>
+</body>
+</html>
